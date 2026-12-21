@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore important events and civilizations through an interactive history timeline.">
+  <title>HistoryTime | Interactive Timeline of History</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="brand" href="#home">History<span>Time</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a><a href="#timeline">Timeline</a><a href="#about">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">EXPLORE THE PAST</p>
+        <h1>Journey Through<br><span>History</span></h1>
+        <p>Discover the people, ideas and events that shaped our world — one moment at a time.</p>
+        <a class="primary-button" href="#timeline">Explore the timeline <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-note"><span class="note-dot"></span> A journey across centuries</div>
+    </section>
+
+    <section class="timeline-section section-wrap" id="timeline">
+      <div class="section-heading">
+        <p class="eyebrow">MOMENTS THAT MATTER</p>
+        <h2>Historical Timeline</h2>
+        <p>Search, filter and select an event to learn more.</p>
+      </div>
+
+      <div class="controls" role="search">
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input type="search" id="searchInput" placeholder="Search an event, topic or year…" aria-label="Search historical events">
+        </label>
+        <label class="filter-box">
+          <span class="sr-only">Filter by historical period</span>
+          <select id="periodFilter">
+            <option value="all">All periods</option>
+            <option value="ancient">Ancient history</option>
+            <option value="medieval">Medieval history</option>
+            <option value="modern">Modern history</option>
+            <option value="contemporary">Contemporary history</option>
+          </select>
+        </label>
+      </div>
+
+      <p class="results-count" id="resultsCount" aria-live="polite"></p>
+      <div class="timeline" id="timelineContainer"></div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="section-wrap about-inner">
+        <p class="eyebrow">ABOUT THE PROJECT</p>
+        <h2>History is more than dates.</h2>
+        <p>Interactive Timeline of History is a learning project built with HTML, CSS and vanilla JavaScript. It makes key historical milestones easier to explore through a searchable, filterable timeline.</p>
+        <div class="about-stats">
+          <div><strong>4</strong><span>Historical periods</span></div>
+          <div><strong id="eventTotal">0</strong><span>Featured events</span></div>
+          <div><strong>3</strong><span>Core web technologies</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="#home">History<span>Time</span></a>
+    <p>Learning from the past, understanding the present.</p>
+    <small>© <span id="yearNow"></span> HistoryTime. Educational project.</small>
+  </footer>
+
+  <div class="modal" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <article class="modal-content">
+      <button class="close-btn" id="closeModal" aria-label="Close event details">×</button>
+      <p class="modal-kicker" id="modalPeriod"></p>
+      <p class="modal-year" id="modalYear"></p>
+      <h2 id="modalTitle"></h2>
+      <p class="modal-description" id="modalDescription"></p>
+      <p class="modal-source-note">Historical dates and descriptions are provided as a brief educational overview. Some ancient dates are approximate.</p>
+    </article>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
